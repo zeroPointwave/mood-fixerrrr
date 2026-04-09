@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Fixer AI 💛</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #0f172a, #000);
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 20px;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        video {
+            width: 90%;
+            max-width: 350px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 25px rgba(255, 77, 109, 0.6);
+        }
+
+        #text {
+            margin-top: 25px;
+            font-size: 20px;
+            min-height: 60px;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            z-index: 10;
+        }
+
+        .glow {
+            color: #ff4d6d;
+            text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="overlay" onclick="start()">Tap to start 💛</div>
+
+<h2 class="glow">Mood Fixer AI</h2>
+
+<video id="cam" autoplay playsinline></video>
+
+<div id="text">Waiting...</div>
+
+<script>
+let video = document.getElementById("cam");
+let text = document.getElementById("text");
+
+function start() {
+    document.getElementById("overlay").style.display = "none";
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+        video.srcObject = stream;
+
+        if (navigator.vibrate) {
+            navigator.vibrate([200,100,200]);
+        }
+
+        sequence();
+    })
+    .catch(() => {
+        text.innerHTML = "Camera blocked 😢 but you still deserve to smile 💛";
+    });
+}
+
+function sequence() {
+    setTimeout(() => {
+        text.innerHTML = "Initializing AI... 🤖";
+    }, 1000);
+
+    setTimeout(() => {
+        text.innerHTML = "Scanning face... 👀";
+    }, 2500);
+
+    setTimeout(() => {
+        text.innerHTML = "Detecting mood... 😔";
+    }, 4000);
+
+    setTimeout(() => {
+        text.innerHTML = "Applying happiness protocol... 💛";
+    }, 5500);
+
+    setTimeout(() => {
+        text.innerHTML = "Smile detected 🙂";
+    }, 7000);
+
+    setTimeout(() => {
+        text.innerHTML = "There it is... you look cute smiling 💛";
+    }, 8500);
+
+    setTimeout(() => {
+        text.innerHTML = "And hey... I'm always here for you 🙂";
+    }, 10000);
+}
+</script>
+
+</body>
+</html>
